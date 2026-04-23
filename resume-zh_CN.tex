@@ -1,0 +1,125 @@
+% 模式设置为XeLaTeX
+% 上传自己照片 命名为photo.jpg
+
+
+
+\documentclass[11pt,a4paper]{ctexart}
+
+% 页面和基础宏包设置
+\usepackage[left=1.5cm, right=1.5cm, top=1.5cm, bottom=1.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{amssymb} % 用于特殊符号如 \le
+
+% 禁用页码
+\pagestyle{empty}
+
+% 自定义章节标题格式：带下划线
+\titleformat{\section}{\large\bfseries\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{1ex}{1ex}
+
+\begin{document}
+
+% ---------------- 头部信息 ----------------
+\begin{center}
+    \vspace*{-10mm} % 整个头部整体上移
+    {\huge \textbf{XXX}}
+\end{center}
+
+\vspace{-4mm} % 强行拉近名字与下方信息的距离
+
+\noindent
+\begin{minipage}[c]{0.2\textwidth}
+    \quad % 左侧留空，占据 20% 宽度，平衡右侧照片
+\end{minipage}%
+\begin{minipage}[c]{0.6\textwidth}
+    \centering
+    \large xxxxxxxxxxx $\cdot$ xxxxxx@xxx.cn $\cdot$ 随时到岗 \\[1.5mm]
+    \large \textbf{求职意向：XX算法工程师（日常实习）}
+\end{minipage}%
+\begin{minipage}[c]{0.2\textwidth}
+    \flushright % 强制内容向右对齐
+    \vspace{-10mm} % 照片单独向上微调
+    \includegraphics[width=2cm]{photo.jpg} 
+\end{minipage}
+
+\vspace{-5mm}
+
+% ---------------- 教育背景 ----------------
+\section*{教育背景}
+\noindent
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}} % 统一加上 @{}
+    \textbf{XXXX大学}  \quad XXX \quad 本科 & 2022.09 - 2026.06 \\
+    \multicolumn{2}{@{}l}{核心学积分：XX.XX \quad 排名：XX/XX} \\
+    \textbf{XXXX大学} \quad XXXX \quad 硕士 & 2026.09 - 2029.06 \\
+    \multicolumn{2}{@{}l}{研究方向：XXXX、XXXX与XXXX} \\
+\end{tabular*}
+
+% ---------------- 项目经历 ----------------
+\section*{项目经历}
+\noindent
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}} % 保持一致
+    % 第一行：标题与日期
+    \large \textbf{基于 torch-rechub 的多兴趣召回与候选感知精排系统} &  2026.03 \\ 
+    
+    % 核心修正：\multicolumn 也必须加上 @{}
+    \multicolumn{2}{@{}l@{}}{
+        \begin{minipage}{\textwidth}
+            \vspace{1.5mm}
+            \textbf{项目简介：}
+            
+            基于 torch-rechub 搭建两阶段推荐系统，完成多兴趣召回、候选感知精排及负样本闭环反馈的完整实现。\\
+            \textbf{技术栈：}Python, PyTorch, torch-rechub, MIND, DeepFM \\
+            \textbf{主要内容：}
+            \begin{itemize}[label={\small\textbullet}, leftmargin=1.5em, itemsep=0pt, parsep=0pt, topsep=2pt]
+                \item 基于 MIND 模型实现 Stage1 多兴趣召回，完成用户行为序列构造、离散特征编码及多兴趣表征学习，在全量数据上进行 TopK 召回取得 Hit@200=26.1\%
+                \item 实现 Stage2 候选感知精排流程，将召回候选与召回分数、兴趣槽位等特征融合，基于 DeepFM 完成 point-wise rerank。精排后 Hit@10 提升 3.2\%，Hit@100 提升5.8\%。
+                \item 实现 Stage2 到 Stage1 的 hard-negative 闭环反馈机制，支持从精排结果中导出高难负样本并注入召回训练，完成 召回$\rightarrow$  精排$\rightarrow$ 反馈优化 的完整实验链路。
+            \end{itemize}
+            \vspace{1mm}
+        \end{minipage}
+    } \\
+\end{tabular*}
+
+\section*{实习经历}
+\noindent
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}} % 保持一致
+    % 第一行：标题与日期
+    \large \textbf{字节跳动 | 人工智能实验室 · 大模型算法实习生} &  2024.11 -- 2025.04 \\ 
+    
+    % 核心内容部分
+    \multicolumn{2}{@{}l@{}}{
+        \begin{minipage}{\textwidth}
+            \vspace{1.5mm}
+            \textbf{实习概况：}
+            参与豆包大模型的持续预训练（CPT）与指令微调（SFT）过程，负责逻辑推理与 Agent 领域数据构造及性能优化，相关成果已正式上线应用。\\
+            \textbf{技术栈：}Qwen, Python, CoT, ReAct, Function Calling, Tree-of-Thought (ToT) \\
+            \textbf{主要工作：}
+            \begin{itemize}[label={\small\textbullet}, leftmargin=1.5em, itemsep=0pt, parsep=0pt, topsep=2pt]
+                \item \textbf{逻辑推理能力增强：}针对代码生成与数学推理场景，构造 5B tokens 高质量 CoT（思维链）数据对 Qwen-14B 进行持续预训练。经消融实验验证，模型在 HumanEval、MATH、GSM8K 等主流 Benchmark 上的平均得分提升 5.8pp。
+                \item \textbf{Agent 工具调用优化：}通过分析用户反馈发现工具调用准确率瓶颈（仅 72\%），采用 ReAct 范式构造专项训练数据，并融合 Function Calling 数据进行混合微调，将工具调用准确率显著提升至 89\%。
+                \item \textbf{复杂任务规划改进：}研究 Agent 规划能力提升方案，基于内部平台实现 Tree-of-Thought（ToT）推理框架，通过搜索与评估机制优化模型决策路径，在处理复杂长程任务时的成功率进一步提升 12\%。
+            \end{itemize}
+            \vspace{1mm}
+        \end{minipage}
+    } \\
+\end{tabular*}
+
+\section*{技术能力}
+\begin{itemize}[leftmargin=0.2in, itemsep=0pt, parsep=0pt]
+    \item \textbf{深度学习与大模型：} 熟悉 Transformer 架构，精通 LLM 训练全链路（CPT、SFT、DPO/RLHF）；熟练使用 \textbf{PyTorch}、Hugging Face 生态及分布式训练工具（DeepSpeed, Megatron-LM）；熟悉高效推理框架 vLLM、TGI 及模型量化技术。
+    \item \textbf{智能体 (Agent) 与 RAG：} 熟悉 LangChain、LangGraph 及 CrewAI 框架；深入理解 Agent 规划逻辑（ReAct, ToT, CoT）与工具调用机制；具备向量数据库（Milvus, Pinecone）及 RAG 架构优化经验。
+    \item \textbf{数据存储与中间件：} 熟练操作 \textbf{MySQL}（索引优化、事务机制）、\textbf{Redis}（高并发缓存、分布式锁）；了解分布式数据库 Cassandra 及消息队列 Kafka/RabbitMQ。
+\end{itemize}
+
+
+% % ---------------- 科研与活动 ----------------
+%  \section*{科研与活动}
+%  \begin{itemize}[leftmargin=0.2in, itemsep=0pt, parsep=0pt]
+%      \item \textbf{科研项目：}xxxxxx
+%      \item \textbf{英语能力：}CET-6（550分）。
+%      \item \textbf{奖项：}xxxxxx。
+%  \end{itemize}
+
+\end{document}
